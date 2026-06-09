@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz do Pertencimento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-logo">🏫</span>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link active">Início</a>
+        <a href="ranking.html" class="nav-link">Ranking</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-text" aria-hidden="true">PERTENCER</div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Projeto Escolar · UniVap</p>
+      <h1 class="hero-title">Você sente que<br /><em>pertence</em> à escola?</h1>
+      <p class="hero-sub">
+        Responda 10 perguntas honestas sobre sua experiência escolar e descubra
+        seu nível de pertencimento — e onde a escola pode melhorar.
+      </p>
+      <a href="quiz.html" class="btn-primary">Começar o Quiz →</a>
+    </div>
+
+    <div class="hero-card-preview" aria-hidden="true">
+      <div class="preview-card">
+        <div class="preview-bar" style="width:82%"></div>
+        <span class="preview-label">Forte Senso de Pertencimento</span>
+      </div>
+      <div class="preview-card preview-card--sm">
+        <div class="preview-bar preview-bar--mid" style="width:55%"></div>
+        <span class="preview-label">Pertencimento Moderado</span>
+      </div>
+      <div class="preview-card preview-card--sm">
+        <div class="preview-bar preview-bar--low" style="width:28%"></div>
+        <span class="preview-label">Baixo Pertencimento</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="how-section">
+    <div class="container">
+      <h2 class="section-title">Como funciona</h2>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-icon">✏️</div>
+          <h3>Preencha seus dados</h3>
+          <p>Nome e turma para registrar sua participação no ranking.</p>
+        </div>
+        <div class="step">
+          <div class="step-icon">💬</div>
+          <h3>Responda honestamente</h3>
+          <p>10 perguntas sobre como você se sente na escola.</p>
+        </div>
+        <div class="step">
+          <div class="step-icon">📊</div>
+          <h3>Veja seu resultado</h3>
+          <p>Descubra seu nível e compare com sua turma.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANKING RESUMIDO -->
+  <section class="ranking-preview-section">
+    <div class="container">
+      <h2 class="section-title">Ranking das Turmas</h2>
+      <p class="section-sub">Atualizado em tempo real com os dados locais.</p>
+      <div class="ranking-preview-grid" id="rankingPreview">
+        <p class="empty-msg">Nenhum participante ainda. Seja o primeiro! 🚀</p>
+      </div>
+      <a href="ranking.html" class="btn-secondary">Ver ranking completo →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>Quiz do Pertencimento · Projeto Escolar · Dados armazenados localmente no seu dispositivo.</p>
+  </footer>
+
+  <script src="Storage.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

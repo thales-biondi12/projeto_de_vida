@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz · Pertencimento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="quiz.css" />
+</head>
+
+<body class="quiz-body">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-logo">🏫</span>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="ranking.html" class="nav-link">Ranking</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="quiz-main">
+
+    <!-- TELA 1: CADASTRO -->
+    <section class="quiz-screen active" id="screenCadastro">
+      <div class="quiz-card">
+        <p class="quiz-eyebrow">Passo 1 de 3</p>
+        <h2 class="quiz-card-title">Antes de começar</h2>
+        <p class="quiz-card-sub">Preencha seus dados para registrar sua participação.</p>
+
+        <form id="formCadastro" novalidate>
+          <div class="field-group">
+            <label for="inputNome">Seu nome</label>
+            <input type="text" id="inputNome" placeholder="Ex: fulano da silva" maxlength="60" autocomplete="off" />
+            <span class="field-error" id="erroNome"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="inputTurma">Sua turma</label>
+            <select id="inputTurma">
+              <option value="">— Selecione —</option>
+              <!-- 1º Ano -->
+              <option value="1A">1º A</option>
+              <option value="1B">1º B</option>
+              <option value="1C">1º C</option>
+              <option value="1D">1º D</option>
+              <option value="1E">1º E</option>
+              <option value="1F">1º F</option>
+              <option value="1G">1º G</option>
+              <option value="1H">1º H</option>
+              <option value="1I">1º I</option>
+              <option value="1J">1º J</option>
+              <option value="1K">1º K</option>
+              <option value="1L">1º L</option>
+              <option value="1M">1º M</option>
+
+              <!-- 2º Ano -->
+              <option value="2A">2º A</option>
+              <option value="2B">2º B</option>
+              <option value="2C">2º C</option>
+              <option value="2D">2º D</option>
+              <option value="2E">2º E</option>
+              <option value="2F">2º F</option>
+              <option value="2G">2º G</option>
+              <option value="2H">2º H</option>
+              <option value="2I">2º I</option>
+              <option value="2J">2º J</option>
+              <option value="2K">2º K</option>
+              <option value="2L">2º L</option>
+
+              <!-- 3º Ano -->
+              <option value="3A">3º A</option>
+              <option value="3B">3º B</option>
+              <option value="3C">3º C</option>
+              <option value="3D">3º D</option>
+              <option value="3E">3º E</option>
+              <option value="3F">3º F</option>
+              <option value="3G">3º G</option>
+              <option value="3H">3º H</option>
+              <option value="3I">3º I</option>
+              <option value="3J">3º J</option>
+              <option value="3K">3º K</option>
+              <option value="3L">3º L</option>
+            </select>
+            <span class="field-error" id="erroTurma"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="inputQuantidade">Quantas perguntas?</label>
+            <input type="number" id="inputQuantidade" min="1" max="10" value="10" placeholder="Digite a quantidade" />
+            <span class="field-error" id="erroQuantidade"></span>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full">Iniciar Quiz →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TELA 2: PERGUNTAS -->
+    <section class="quiz-screen" id="screenPerguntas">
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="progressFill"></div>
+        </div>
+        <span class="quiz-progress-label" id="progressLabel">1 / 10</span>
+      </div>
+
+      <div class="quiz-card quiz-card--pergunta" id="cardPergunta">
+        <p class="quiz-eyebrow" id="perguntaNumero">Pergunta 1</p>
+        <h2 class="quiz-card-title" id="perguntaTexto"></h2>
+
+        <div class="opcoes-grid" id="opcoesGrid"></div>
+
+        <div class="quiz-nav">
+          <button class="btn-ghost" id="btnAnterior" disabled>← Anterior</button>
+          <button class="btn-primary" id="btnProxima" disabled>Próxima →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 3: RESULTADO -->
+    <section class="quiz-screen" id="screenResultado">
+      <div class="quiz-card quiz-card--resultado">
+        <div class="resultado-topo">
+          <div class="resultado-emoji" id="resultadoEmoji">🎉</div>
+          <p class="quiz-eyebrow">Seu resultado</p>
+          <h2 class="resultado-nome" id="resultadoNome"></h2>
+          <p class="resultado-turma" id="resultadoTurma"></p>
+        </div>
+
+        <div class="resultado-pontos-wrap">
+          <div class="resultado-pontos" id="resultadoPontos"></div>
+          <div class="resultado-barra-wrap">
+            <div class="resultado-barra-fill" id="resultadoBarraFill"></div>
+          </div>
+        </div>
+
+        <div class="resultado-nivel-wrap">
+          <span class="resultado-nivel-badge" id="resultadoNivel"></span>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- DEBATE -->
+        <div class="debate-wrap">
+          <p class="debate-eyebrow">💬 Pergunta para debate</p>
+          <blockquote class="debate-quote" id="debateQuote"></blockquote>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- RANKING RESUMIDO -->
+        <div class="resultado-ranking">
+          <p class="resultado-ranking-title">🏆 Top 3 Turmas</p>
+          <div id="resultadoRankingLista"></div>
+        </div>
+
+        <div class="resultado-acoes">
+          <button class="btn-secondary" id="btnRefazer">Refazer Quiz</button>
+          <a href="ranking.html" class="btn-primary">Ver Ranking Completo →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="Storage.js"></script>
+  <script src="perguntas.js"></script>
+  <script src="quiz.js"></script>
+</body>
+
+</html>

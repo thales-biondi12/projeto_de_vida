@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ranking · Pertencimento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-logo">🏫</span>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="ranking.html" class="nav-link active">Ranking</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ranking-main container">
+
+    <div class="ranking-header">
+      <h1 class="page-title">Ranking Geral</h1>
+      <p class="page-sub">Dados armazenados localmente neste dispositivo.</p>
+      <button class="btn-danger-sm" id="btnLimpar">🗑 Limpar todos os dados</button>
+    </div>
+
+    <!-- ESTATÍSTICAS -->
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <span class="stat-value" id="statTotal">0</span>
+        <span class="stat-label">Participantes</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statMedia">0</span>
+        <span class="stat-label">Média Geral</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statMelhorTurma">—</span>
+        <span class="stat-label">Melhor Turma</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statMelhorPontos">0</span>
+        <span class="stat-label">Maior Pontuação</span>
+      </div>
+    </section>
+
+    <!-- TOP 3 TURMAS -->
+    <section class="turmas-section">
+      <h2 class="section-title">🏆 Ranking das Turmas</h2>
+      <div class="podio-grid" id="podioGrid">
+        <p class="empty-msg">Nenhum dado ainda.</p>
+      </div>
+    </section>
+
+    <!-- RANKING INDIVIDUAL -->
+    <section class="individual-section">
+      <div class="individual-header">
+        <h2 class="section-title">Participantes</h2>
+        <div class="filtro-wrap">
+          <label for="filtroPorTurma">Filtrar por turma:</label>
+          <select id="filtroPorTurma">
+            <option value="">Todas</option>
+          </select>
+        </div>
+      </div>
+      <div class="tabela-wrap">
+        <table class="ranking-tabela" id="rankingTabela">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome</th>
+              <th>Turma</th>
+              <th>Pontuação</th>
+              <th>Nível</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody id="rankingTbody">
+            <tr><td colspan="6" class="empty-msg">Nenhum participante ainda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL CONFIRMAÇÃO -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <p class="modal-title">⚠️ Tem certeza?</p>
+      <p class="modal-sub">Todos os dados serão apagados permanentemente.</p>
+      <div class="modal-acoes">
+        <button class="btn-ghost" id="btnCancelar">Cancelar</button>
+        <button class="btn-danger" id="btnConfirmarLimpar">Apagar tudo</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Quiz do Pertencimento · Projeto Escolar · Dados armazenados localmente no seu dispositivo.</p>
+  </footer>
+
+  <script src="Storage.js"></script>
+  <script src="ranking.js"></script>
+</body>
+</html>
